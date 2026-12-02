@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { createApp, h, nextTick, ref, resolveComponent, shallowRef } from "vue";
-import elementStyle from "element-plus/dist/index.css?url";
+import elementStyle from "element-plus/dist/index.css?raw";
 
 // Render benchmark for docs/guide/performance.md: mounts each component in a
 // fresh Vue app on a visible 800 × 400 stage and measures from mount() until
@@ -21,24 +21,24 @@ const stage = ref<HTMLElement | null>(null);
 
 let libs : any = null;
 
-// A plain CSS import would be merged into the stylesheet of every docs page,
-// so the Element Plus styles are a separate file linked when a run starts.
-function loadStyle(href : string) : Promise<void> {
+// A plain CSS import would be merged into the stylesheet of every docs page.
+// A ?url import emits a second stylesheet that VitePress then linked into every
+// page instead of the theme's own, which left the built site unstyled. The
+// styles come as text inside this lazy chunk and are added when a run starts.
+function loadStyle(css : string) : Promise<void> {
 
-    if ( document.querySelector(`link[href="${href}"]`) ) {
+    if ( document.getElementById('benchmark-element-plus') ) {
         return Promise.resolve();
     }
 
-    return new Promise((done) => {
+    const style = document.createElement('style');
 
-        const link = document.createElement('link');
+    style.id = 'benchmark-element-plus';
+    style.textContent = css;
 
-        link.rel = 'stylesheet';
-        link.href = href;
-        link.onload = link.onerror = () => done();
+    document.head.appendChild(style);
 
-        document.head.appendChild(link);
-    });
+    return Promise.resolve();
 }
 
 async function loadLibs() : Promise<any> {
