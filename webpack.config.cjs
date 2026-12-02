@@ -1,13 +1,10 @@
-const fs = require('fs');
 const path = require("path");
 const webpack = require("webpack");
-const HtmlWebpackPlugin = require("html-webpack-plugin");
 const TerserPlugin = require("terser-webpack-plugin");
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 
 let themes = {
     './src/index.scss': './nano-ui.css',
-    // './docs/src/scss/index.scss': '../docs/dist/index.css',
     './themes/default/example.scss': './themes/default.css',
     // './themes/webservy/example.scss': './themes/webservy.css',
 };
@@ -62,38 +59,6 @@ let libJs = {
     plugins: []
 };
 
-let docJs = {
-    entry: ["./docs/src/js/index.cjs"],
-    optimization: {
-        splitChunks: false, runtimeChunk: false
-    },
-    module: {
-        parser: {
-            javascript: {
-                dynamicImportMode: 'eager'
-            }
-        },
-        rules: [
-            {
-                test: /.c?jsx?$/,
-                include: [
-                    path.resolve('src'),
-                    path.resolve('node_modules/@kizmann/pico-js'),
-                ],
-                loader: 'babel-loader',
-                options: {
-                    configFile: path.resolve('babel.config.cjs')
-                },
-            }
-        ],
-    },
-    externals: {
-        // '@kizmann/pico-js': {
-        //     root: 'pi', commonjs2: '@kizmann/pico-js', commonjs: '@kizmann/pico-js', amd: '@kizmann/pico-js'
-        // }
-    }
-};
-
 let themeFn = (entry, target) => ({
     entry: [entry],
     stats: {
@@ -125,23 +90,7 @@ let themeFn = (entry, target) => ({
 
 module.exports = function (env, argv) {
 
-    libJs.mode = docJs.mode = argv.mode || 'development';
-
-    let docConfig = {
-        inject: false, base: 'https://nano-ui.local', logoSvg: '', loaderCss: ''
-    }
-
-    if ( fs.existsSync('./assets/nano-ui-dark.svg') ) {
-        docConfig.logoSvg = fs.readFileSync('./assets/nano-ui-dark.svg', 'utf8');
-    }
-
-    if ( fs.existsSync('./docs/src/scss/theme/loader.scss') ) {
-        docConfig.loaderCss = fs.readFileSync('./docs/src/scss/theme/loader.scss', 'utf8');
-    }
-
-    if ( argv.mode !== 'development' ) {
-        docConfig.base = 'https://vankizmann.github.io/nano-ui';
-    }
+    libJs.mode = argv.mode || 'development';
 
     if ( argv.mode === 'development' ) {
         libJs.devtool = 'eval-source-map';
@@ -155,30 +104,44 @@ module.exports = function (env, argv) {
      * @const __dirname
      */
 
-    let libJsBundle = Object.assign({
+    // A real ES module, so bundlers and CDNs import it as one; vue and
+    // pico-js stay imports. Until 3.0.1 this file held the UMD build below.
+    let moduleJsBundle = Object.assign({}, libJs, {
+
+        experiments: {
+            outputModule: true,
+        },
+
+        externalsType: 'module',
+
+        externals: {
+            'vue': 'vue', '@kizmann/pico-js': '@kizmann/pico-js',
+        },
 
         output: {
             filename: "nano-ui.esm.js",
             path: path.resolve(__dirname, "dist"),
-            library: 'Nano',
-            libraryTarget: "umd",
-        }
-
-    }, libJs);
-
-    let docJsBundle = Object.assign({
-
-        output: {
-            filename: "dist/docs.js", path: path.resolve(__dirname, "docs"),
+            library: {
+                type: 'module',
+            },
         },
 
-        plugins: [
-            new HtmlWebpackPlugin(Object.assign({
-                template: path.resolve('./docs/index.template.html'),
-            }, docConfig))
-        ],
+    });
 
-    }, docJs);
+    // UMD for require(), AMD and plain script tags (globals Vue and pi);
+    // globalThis instead of self lets it load in Node.
+    let umdJsBundle = Object.assign({}, libJs, {
+
+        output: {
+            filename: "nano-ui.umd.cjs",
+            path: path.resolve(__dirname, "dist"),
+            globalObject: 'globalThis',
+            library: {
+                name: 'Nano', type: 'umd',
+            },
+        },
+
+    });
 
     let themeList = [];
 
@@ -188,7 +151,7 @@ module.exports = function (env, argv) {
 
     if ( argv.mode === 'development' ) {
         return [
-            libJsBundle, ...themeList // docJsBundle,
+            moduleJsBundle, umdJsBundle, ...themeList
         ];
     }
 
@@ -196,8 +159,8 @@ module.exports = function (env, argv) {
         minimize: true
     });
 
-    libJsBundle.plugins.push(loaderOptions);
-    // docJsBundle.plugins.push(loaderOptions);
+    // Both bundles share the plugin list of libJs, so one push covers them.
+    libJs.plugins.push(loaderOptions);
 
     themeList.forEach((cfg) => {
         cfg.plugins.push(loaderOptions);
@@ -217,14 +180,14 @@ module.exports = function (env, argv) {
 
     optimization.minimizer.push(terser);
 
-    libJsBundle.optimization = optimization;
-    // docJsBundle.optimization = optimization;
+    moduleJsBundle.optimization = optimization;
+    umdJsBundle.optimization = optimization;
 
     themeList.forEach((cfg) => {
         cfg.optimization = optimization;
     });
 
     return [
-        libJsBundle, ...themeList // docJsBundle,
+        moduleJsBundle, umdJsBundle, ...themeList
     ];
 }

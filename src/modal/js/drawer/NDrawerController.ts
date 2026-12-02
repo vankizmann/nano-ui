@@ -37,7 +37,7 @@ export class NDrawerController extends ProtoController
             new NDrawerData(this),
         ];
 
-        if ( this.constructor.name === 'NDrawerController' ) {
+        if ( new.target === NDrawerController ) {
             this.setup();
         }
     }

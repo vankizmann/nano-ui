@@ -58,7 +58,7 @@ export class NFormFrameController extends GroupController
             this.ncx('body')?.scrollTo(selector, options);
         });
 
-        group.superView();
+        group.superView(false);
     }
 
 }

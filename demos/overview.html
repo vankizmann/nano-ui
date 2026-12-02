@@ -1763,9 +1763,8 @@
             window.App.config.devtools = true;
 
             window.App.use(function (App) {
-                nano.Install(App);
+                window.nano.Install(App);
             });
-
 
             window.App.mount('#app');
         });

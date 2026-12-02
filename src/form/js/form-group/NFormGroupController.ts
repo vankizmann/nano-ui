@@ -41,6 +41,7 @@ export class NFormGroupController extends GroupController
 
         this.cloneProp('modelValue');
         this.makeRef('el');
+        this.makeRef('action');
 
         this.injectRef(['form', 'NForm']);
         this.injectRef(['form-frame', 'NFormFrame']);
@@ -83,11 +84,15 @@ export class NFormGroupController extends GroupController
         }
     }
 
-    superView()
+    superView(scroll : boolean = true)
     {
         this.ncx('tabs-item')?.superOpen();
         this.ncx('collapse-item')?.superOpen();
+        if (scroll) this.superScroll();
+    }
 
+    superScroll()
+    {
         const options : any = {
             behavior: 'smooth'
         };

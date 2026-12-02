@@ -1,0 +1,14 @@
+@use "../../root/css/helpers" as *;
+
+.n-dragsort {
+    font-size: size('base-fnt');
+}
+
+.n-dragsort__empty {
+    margin: auto;
+    padding: size('base-pad-vertical', 'calc($ * 2)') size('base-pad');
+}
+
+body:has(.n-dragsort.n-sorting) .n-drag-counter {
+    display: none !important;
+}

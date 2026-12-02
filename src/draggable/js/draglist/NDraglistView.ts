@@ -263,7 +263,7 @@ export class NDraglistView extends ProtoView
 
         return h('div', parent, [
             h('div', props, [
-                h('i', { class: 'fa fa-ellipsis-v' })
+                h('i', { class: Styler.icon('handle') })
             ])
         ]);
     }

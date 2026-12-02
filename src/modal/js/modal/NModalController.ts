@@ -37,7 +37,7 @@ export class NModalController extends ProtoController
             new NModalData(this),
         ];
 
-        if ( this.constructor.name === 'NModalController' ) {
+        if ( new.target === NModalController ) {
             this.setup();
         }
     }
@@ -89,7 +89,9 @@ export class NModalController extends ProtoController
         }
 
         this.watchProp('modelValue', (value : boolean) => {
-            value ? this.modal.open() : this.modal.close();
+            if ( value !== this.modal.visible ) {
+                value ? this.modal.open() : this.modal.close();
+            }
         });
 
         Dom.find(el).appendTo(document.body);

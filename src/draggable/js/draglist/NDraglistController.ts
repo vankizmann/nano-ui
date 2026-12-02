@@ -40,7 +40,7 @@ export class NDraglistController extends ProtoController
             new NDraglistData(this),
         ];
 
-        if ( this.constructor.name === 'NDraglistController' ) {
+        if ( new.target === NDraglistController ) {
             this.setup();
         }
     }

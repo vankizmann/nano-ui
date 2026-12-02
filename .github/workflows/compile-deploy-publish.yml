@@ -62,19 +62,6 @@ jobs:
         env:
           NPM_CONFIG_PROVENANCE: true
 
-      - name: Remove /dist and /docs/dist from .gitignore
-        run: |
-          sed -i '/^\/dist$/d' .gitignore
-          sed -i '/^\/docs\/dist$/d' .gitignore
-          sed -i '/^\/docs\/index\.html$/d' .gitignore
-
       - name: Push tag to github
         if: steps.check_tag.outputs.exists == 'false'
         run: git push origin v$PACKAGE_VERSION
-    
-      - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v3
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./
-          exclude_assets: '.github,node_modules'

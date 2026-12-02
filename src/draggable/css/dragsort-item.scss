@@ -1,0 +1,74 @@
+@use "../../root/css/helpers" as *;
+
+.n-dragsort-item {
+    cursor: default;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    justify-content: stretch;
+    width: 100%;
+    min-height: size('base-hgt');
+}
+
+.n-dragsort-item.n-dragging {
+    opacity: 0.5;
+}
+
+.n-dragsort-item__element {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: size('base-hgt');
+}
+
+.n-dragsort-item__content {
+    flex: 0 0 calc(100% - 32px);
+    min-width: 0;
+    margin-left: 32px;
+}
+
+.n-dragsort-item__handle {
+    cursor: move;
+}
+
+.n-dragsort-item__handle,
+.n-dragsort-item__delete,
+.n-dragsort-item__collapse {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    width: 32px;
+}
+
+.n-dragsort-item__grip,
+.n-dragsort-item__angle,
+.n-dragsort-item__trash {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    width: size('base-hgt-inline', 'calc($ + 2px)');
+    height: size('base-hgt-inline', 'calc($ + 2px)');
+    border-radius: size('base-rad-inline');
+    font-size: size('base-fnt-icon');
+}
+
+.n-dragsort-item__angle,
+.n-dragsort-item__trash {
+    cursor: pointer;
+    width: size('base-hgt-inline', 'calc($ + 8px)');
+    height: size('base-hgt-inline', 'calc($ + 8px)');
+    border-radius: size('base-rad');
+}
+
+.n-dragsort-item__angle {
+    transition: transform 0.15s;
+}
+
+.n-dragsort-item.n-open .n-dragsort-item__angle {
+    transform: rotate(180deg);
+}

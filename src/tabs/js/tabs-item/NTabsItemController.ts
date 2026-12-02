@@ -46,6 +46,14 @@ export class NTabsItemController extends ProtoController
             .cloneProp('lazy')
             .cloneProp('keep');
 
+        this.watchProp('count', () => {
+            this.updateIndicator();
+        }, { deep: 1 });
+
+        this.watchProp('showCount', () => {
+            this.updateIndicator();
+        });
+
         provide('NTabsItem', this.instance);
 
         this.injectRef([
@@ -81,6 +89,13 @@ export class NTabsItemController extends ProtoController
     onUnmounted()
     {
         this.ncx('tabs')?.remove(this);
+    }
+
+    updateIndicator() : void
+    {
+        Run.frame(() => {
+            this.ncx('tabs')?.updateIndicator();
+        });
     }
 
     isActive() : boolean

@@ -46,13 +46,12 @@
 
 .n-form-bag__list ul {
     list-style: none;
-}
-
-.n-form-bag__list ul {
+    margin: size('base-pad', 'calc($ * 0.5)') 0;
     padding-left: size('base-hgt-inline');
 }
 
 .n-form-bag__list ul li {
+    margin: 0;  
     padding-left: size('base-pad', 'calc($ * 0.5)');
     color: color('text', 0.6);
     font-size: size('base-fnt-label');

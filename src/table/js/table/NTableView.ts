@@ -286,7 +286,7 @@ export class NTableView extends ProtoView
         ]);
 
         const compProps = {
-            column, model, comp: this.comp,
+            table: scope, column, model, comp: this.comp,
         };
 
         let slots = {

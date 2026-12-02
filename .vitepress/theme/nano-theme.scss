@@ -1,0 +1,46 @@
+// The nano-ui theme for the docs only: the default theme from
+// themes/default/example.scss, with its colour sets configured to the
+// VitePress palette, so the demos sit on the page's own background and
+// grays. nano-ui mixes its gray scale, the form colours and the borders from
+// $color-background and $color-foreground, so setting those (with the page's
+// text colour as foreground) makes every derived shade land on the VitePress
+// steps, such as the dark gray-10 next to the divider #2e2e32. The package
+// theme in dist/themes/default.css is unchanged.
+
+@forward "../../themes/default/index";
+@forward "../../themes/default/root/vars/sizes-default";
+
+$color-primary: #2B70E3;
+
+// VitePress light: --vp-c-bg, --vp-c-text-1.
+@use "../../themes/default/root/vars/colors-light" as theme-light with (
+    $color-primary: $color-primary,
+    $color-background: #ffffff,
+    $color-foreground: #3c3c43,
+    $color-text: #3c3c43,
+);
+
+// VitePress dark: --vp-c-bg, --vp-c-text-1, --vp-c-bg-elv for popovers.
+@use "../../themes/default/root/vars/colors-dark" as theme-dark with (
+    $color-primary: $color-primary,
+    $color-background: #1b1b1f,
+    $color-foreground: #dfdfd6,
+    $color-text: #dfdfd6,
+    $color-popover: #202127,
+);
+
+[class*="n-theme-"] {
+    color: rgb(var(--n-color-text));
+}
+
+:root {
+    @include theme-light.default();
+}
+
+.n-theme-light {
+    @include theme-light.exports();
+}
+
+.n-theme-dark {
+    @include theme-dark.exports();
+}

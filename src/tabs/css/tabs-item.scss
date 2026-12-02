@@ -60,3 +60,12 @@
 .n-tabs-item__icon i {
     font-size: size('base-fnt-icon');
 }
+
+.n-tabs-item__count {
+    flex: 0 0 auto;
+    margin-left: size('base-pad', 'calc($ * 0.6)');
+    padding: 0 size('base-pad', 'calc($ * 0.5)');
+    border-radius: size('base-rad-circle');
+    font-size: size('base-fnt', 'calc($ * 0.85)');
+    line-height: 1.5;
+}

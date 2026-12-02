@@ -84,6 +84,7 @@ export class NTabsItemView extends ProtoView
         return this.div(props, [
             this.header_icon(tabs),
             this.header_label(tabs),
+            this.header_count(tabs),
         ]);
     }
 
@@ -106,6 +107,19 @@ export class NTabsItemView extends ProtoView
 
         return this.div('label', [
             h('span', null, data.label)
+        ]);
+    }
+
+    header_count(tabs : NTabsController) : any
+    {
+        const { data } = this.scope;
+
+        if ( !data.showCount ) {
+            return null;
+        }
+
+        return this.div('count', [
+            h('span', null, Mix.len(data.count ?? ''))
         ]);
     }
 

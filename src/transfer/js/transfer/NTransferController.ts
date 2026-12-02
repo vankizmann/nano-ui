@@ -31,7 +31,7 @@ export class NTransferController extends ProtoController
             new NTransferData(this),
         ];
 
-        if ( this.constructor.name === 'NTransferController' ) {
+        if ( new.target === NTransferController ) {
             this.setup();
         }
     }

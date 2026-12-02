@@ -91,7 +91,7 @@ export class NInputNumberController extends ProtoController
             value = this.data.min;
         }
 
-        value -= 1;
+        value -= this.data.stepSize;
 
         if ( value < this.data.min ) {
             value = this.data.min;
@@ -108,7 +108,7 @@ export class NInputNumberController extends ProtoController
     {
         let value = this.data.model;
 
-        value += 1;
+        value += this.data.stepSize;
 
         if ( value < this.data.min ) {
             value = this.data.min;

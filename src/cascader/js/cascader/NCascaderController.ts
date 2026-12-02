@@ -33,7 +33,7 @@ export class NCascaderController extends NPopoverPanelController
             new NCascaderData(this),
         ];
 
-        if ( this.constructor.name === 'NCascaderController' ) {
+        if ( new.target === NCascaderController ) {
             this.setup();
         }
     }
@@ -78,6 +78,11 @@ export class NCascaderController extends NPopoverPanelController
         if ( Mix.isEmpty(model) && ! Mix.isEmpty(split) ) {
             NCascaderHelper.buildModelFromSplit(this);
         }
+    }
+
+    applyClear(): void {
+        super.applyClear();
+        this.update('splitValue', null);
     }
 
 }

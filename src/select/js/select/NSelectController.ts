@@ -32,7 +32,7 @@ export class NSelectController extends NPopoverPanelController
             new NSelectData(this),
         ];
 
-        if ( this.constructor.name === 'NSelectController' ) {
+        if ( new.target === NSelectController ) {
             this.setup();
         }
     }

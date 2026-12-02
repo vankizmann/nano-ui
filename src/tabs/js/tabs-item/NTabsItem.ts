@@ -35,6 +35,20 @@ export const NTabsItemProps = {
     /**
      * @type {PropType<boolean>}
      */
+    showCount: {
+        type: [Boolean], default: false
+    },
+
+    /**
+     * @type {PropType<any>}
+     */
+    count: {
+        default: null
+    },
+
+    /**
+     * @type {PropType<boolean>}
+     */
     scrollbar: {
         type: [Boolean], default: null
     },

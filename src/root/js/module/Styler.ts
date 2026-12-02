@@ -21,6 +21,7 @@ const ICONS_DEFAULT = {
     'next': 'fa fa-angle-right',
     'next-last': 'fa fa-angle-double-right',
     'check': 'fa fa-check',
+    'handle': 'fa fa-grip-vertical',
     'angle-left': 'fa fa-angle-left',
     'angle-right': 'fa fa-angle-right',
     'angle-up': 'fa fa-angle-up',

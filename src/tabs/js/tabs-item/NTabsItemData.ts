@@ -31,6 +31,16 @@ export class NTabsItemData extends ProtoData
         return this.scope.get('label');
     }
 
+    get showCount(): boolean
+    {
+        return this.scope.get('showCount');
+    }
+
+    get count(): any
+    {
+        return this.scope.get('count');
+    }
+
     get sort(): number
     {
         return this.scope.get('sort');

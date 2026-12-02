@@ -69,6 +69,11 @@
     flex: 1 1 auto;
 }
 
+.n-drawer__content {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
 .n-drawer__footer {
     flex: 0 0 auto;
 }

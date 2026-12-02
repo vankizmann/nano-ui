@@ -37,12 +37,14 @@ export class NFormGroupView extends ProtoView
 
     header() : any
     {
+        const { scope } = this.scope;
+
         const props : any = {
             name: 'legend',
         };
 
-        props.onPointerdown = () => {
-            this.scope.superToggle();
+        props.onPointerdown = (e : any) => {
+           if ( ! scope.dom('action').contains(e.target) ) this.scope.superToggle();
         };
 
         return this.div('header', [
@@ -73,7 +75,13 @@ export class NFormGroupView extends ProtoView
             return null;
         }
 
-        return this.div('action', [
+        const { scope } = this.scope;
+
+        let props : any = {
+            ref: scope.ref('action'), name: 'action'
+        };
+
+        return this.div(props, [
             this.slot('action')
         ]);
     }

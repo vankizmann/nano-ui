@@ -30,7 +30,7 @@ export class NPopoverPanelController extends ProtoController
             new NPopoverPanelData(this),
         ];
 
-        if ( this.constructor.name === 'NPopoverPanelController' ) {
+        if ( new.target === NPopoverPanelController ) {
             this.setup();
         }
     }

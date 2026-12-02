@@ -5,58 +5,75 @@
     <img src="https://img.shields.io/npm/v/@kizmann/nano-ui.svg">
   </a>
   <a href="https://npmcharts.com/compare/@kizmann/nano-ui?minimal=true">
-    <img src="http://img.shields.io/npm/dm/@kizmann/nano-ui.svg">
+    <img src="https://img.shields.io/npm/dm/@kizmann/nano-ui.svg">
   </a>
   <br>
 </p>
 
-<p align="center">A vue3 based ui library optimized for desktop applications with drag and drop in mind. <a href="https://nano-ui.vanki.de/" target="_blank">Docs are here</a></p>
-<br>
+<p align="center">A Vue 3 component library optimized for desktop applications, with drag and drop in mind. <a href="https://vankizmann.github.io/nano-ui/">Read the docs</a></p>
 
-### Installation
+<!-- #region installation -->
+## Installation
 
 ```bash
-npm install @kizmann/nano-ui [or] yarn add @kizmann/nano-ui
+npm install @kizmann/nano-ui
 ```
 
-### Dependencies
+nano-ui depends on [@kizmann/pico-js](https://github.com/vankizmann/pico-js) and expects it on
+`globalThis.pi`. The components draw their icons with [Font Awesome](https://fontawesome.com)
+classes, so load Font Awesome as well.
+<!-- #endregion installation -->
 
-This package is dependent of [@kizmann/pico-js](https://github.com/vankizmann/pico-js) as well as [moment](https://github.com/moment/moment).
+<!-- #region usage -->
+## Browser usage
 
-### Global Usage
+Load Vue, pico-js and nano-ui as scripts, together with the styles and a theme.
 
 ```html
-<script src="//unpkg.com/@kizmann/nano-ui@latest/dist/nano-ui.browser.js"></script>
-<link rel="stylesheet" href="//unpkg.com/@kizmann/nano-ui@latest/dist/nano-ui.css">
-<link rel="stylesheet" href="//unpkg.com/@kizmann/nano-ui@latest/dist/themes/light.css">
+<script src="https://unpkg.com/vue@3"></script>
+<script src="https://unpkg.com/@kizmann/pico-js@2/dist/pico-js.browser.js"></script>
+<script src="https://unpkg.com/@kizmann/nano-ui@3/dist/nano-ui.umd.cjs"></script>
+<link rel="stylesheet" href="https://unpkg.com/@kizmann/nano-ui@3/dist/nano-ui.css">
+<link rel="stylesheet" href="https://unpkg.com/@kizmann/nano-ui@3/dist/themes/default.css">
 ```
 
 ```js
 App.use(nano.Install);
 ```
 
-### Module Usage
-```js
-import { Install } from "@kizmann/nano-ui";
+The components take their theme, base size and base colour from classes on an ancestor. Put them
+on `<body>`, so popovers and modals that move there get them too.
+
+```html
+<body class="n-theme-light n-size-md n-type-primary">
 ```
 
+## Builds
+
+| File                  | Format                      | Use it for                                                       |
+| --------------------- | --------------------------- | ---------------------------------------------------------------- |
+| `dist/nano-ui.esm.js` | ES module (package default) | `import` in bundlers and `<script type="module">`; imports `vue` and `@kizmann/pico-js` |
+| `dist/nano-ui.umd.cjs`| UMD                         | `require()`, AMD loaders and plain script tags; reads the globals `Vue` and `pi` and sets `nano` |
+
+## Module usage
+
 ```js
+import { Install } from "@kizmann/nano-ui";
+
 App.use(Install);
 ```
 
 ```scss
-@import "@kizmann/nano-ui/nano/index.scss";
+@use "@kizmann/nano-ui/src/index.scss";
 ```
 
-### Demo
+## Precompiled build
 
-[Click me to see demo :cat:](https://vankizmann.github.io/nano-ui/demos/overview.html)
+If your build does not use the Babel plugins from `babel.config.cjs`, point the package to the
+precompiled build with an alias.
 
-### ES5/6 Precompile
+**webpack.config.js**
 
-Incase you are not using the babel plugins (ES6) used in *babel.config.js* you will encounter errors while compiling. To prevent that its required to add an alias to your *webpack.config.js*.
-
-#### webpack.config.js
 ```js
 module.exports = {
     resolve: {
@@ -67,7 +84,8 @@ module.exports = {
 }
 ```
 
-#### webpack.mix.js
+**webpack.mix.js**
+
 ```js
 mix.webpackConfig({
     resolve: {
@@ -78,17 +96,22 @@ mix.webpackConfig({
 });
 ```
 
-### Visual Studio Code Autocomplete
+## VS Code autocomplete
 
-When using VS Code with the ES5 fix from above you need to create or add to your existsing *jsconfig.json* this alias to enable correct autocomplete.
+With the alias from above, VS Code needs a path in `jsconfig.json` to find the sources for
+autocomplete.
 
-#### jsconfig.json
 ```json
 {
-  "compilerOptions": {
-    "paths": {
-      "@kizmann/nano-ui": ["node_modules/@kizmann/nano-ui/src/index.js"]
+    "compilerOptions": {
+        "paths": {
+            "@kizmann/nano-ui": ["node_modules/@kizmann/nano-ui/src/index.esm.ts"]
+        }
     }
-  }
 }
 ```
+<!-- #endregion usage -->
+
+## Demo
+
+[See every component on one page](https://vankizmann.github.io/nano-ui/demos/overview.html)

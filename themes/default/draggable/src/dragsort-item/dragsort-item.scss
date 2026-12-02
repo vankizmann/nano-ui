@@ -1,0 +1,27 @@
+@use "../../../root/helpers" as *;
+
+.n-dragsort-item {
+    border-bottom: 1px solid color('gray-15');
+}
+
+.n-dragsort-item.n-dragging {
+    background: color('base-color', 0.1);
+}
+
+.n-dragsort-item .n-dragsort-item__grip {
+    color: color('gray-30');
+}
+
+.n-dragsort-item .n-dragsort-item__angle,
+.n-dragsort-item .n-dragsort-item__trash {
+    color: color('gray-60');
+}
+
+.n-dragsort-item .n-dragsort-item__angle:hover {
+    background: color('gray-15', 0.5);
+}
+
+.n-dragsort-item .n-dragsort-item__trash:hover {
+    color: color('danger-color');
+    background: color('danger-color', 0.12);
+}

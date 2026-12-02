@@ -1,14 +1,14 @@
 {
     "name": "@kizmann/nano-ui",
-    "version": "3.0.1",
+    "version": "3.0.2",
     "license": "MIT",
     "type": "module",
     "private": false,
     "author": "Eduard Kizmann <kizmann@protonmail.ch>",
     "repository": "https://github.com/vankizmann/nano-ui",
-    "main": "./dist/nano-js.esm.js",
-    "unpkg": "./dist/nano-js.browser.js",
-    "jsnext:main": "./dist/nano-js.esm.js",
+    "main": "./dist/nano-ui.esm.js",
+    "unpkg": "./dist/nano-ui.umd.cjs",
+    "jsnext:main": "./dist/nano-ui.esm.js",
     "typings": "./types/index.esm.d.ts",
     "files": [
         "dist/",
@@ -23,7 +23,10 @@
     },
     "scripts": {
         "build": "webpack --mode production",
-        "watch": "webpack --watch --mode development"
+        "watch": "webpack --watch --mode development",
+        "docs:dev": "vitepress dev",
+        "docs:build": "vitepress build",
+        "docs:preview": "vitepress preview"
     },
     "devDependencies": {
         "@babel/core": "^7.4.5",
@@ -39,7 +42,7 @@
         "copy-webpack-plugin": "^4.0.0",
         "cross-env": "^5.1",
         "css-loader": "^3.2.0",
-        "docsify": "^4.13.1",
+        "element-plus": "2.14.8",
         "html-webpack-plugin": "^5.0.0",
         "mini-css-extract-plugin": "^2.0.0",
         "postcss": "^8.4.31",
@@ -48,12 +51,13 @@
         "sass": "^1.87.0",
         "sass-loader": "^13.3.3",
         "terser-webpack-plugin": "^4.2.3",
+        "vitepress": "^1.6.4",
         "vue": "^3.0.0",
         "webpack": "^5.0.0",
         "webpack-cli": "^4.0.0",
         "webpack-dev-server": "^5.2.3"
     },
     "dependencies": {
-        "@kizmann/pico-js": "^2.1.4"
+        "@kizmann/pico-js": "^2.2.1"
     }
 }

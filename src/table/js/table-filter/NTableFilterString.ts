@@ -15,8 +15,8 @@ export const NTableFilterString = ({ model, comp, table }) => {
         modelValue: model.value,
     };
 
-    valueProps.onEnter = () => {
-        table.applyColumnFilter();
+    valueProps.onKeydown = (e : any) => {
+        if( e.which === 13) table.applyColumnFilter();
     };
 
     valueProps['onUpdate:modelValue'] = (value : any) => {
@@ -25,7 +25,7 @@ export const NTableFilterString = ({ model, comp, table }) => {
 
     const value = comp('n-form-item', null, () => [
         comp('n-input', valueProps)
-    ])
+    ]);
 
     const operatorProps : any = {
         modelValue: model.operator,

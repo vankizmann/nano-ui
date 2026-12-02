@@ -399,19 +399,19 @@ export class ProtoController
         this.signals[uid] = event;
     }
 
-    offSignal(uid : string)
+    offSignal(uid : string) : void
     {
         if ( this.signals[uid] ) {
             Signal.unbind(this.signals[uid], { uid });
         }
     }
 
-    fireSignal(event : string, ...args : any[])
+    fireSignal(event : string, ...args : any[]) : void
     {
         Signal.fire(event, ...args);
     }
 
-    applyClear()
+    applyClear() : void
     {
         const clearValue = Obj.clone(...[
             this.data.clearValue

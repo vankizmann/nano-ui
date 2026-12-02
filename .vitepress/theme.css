@@ -1,0 +1,361 @@
+/*
+ * Brand colour #2b70e3, the primary of the nano-ui default theme
+ * (themes/default/example.scss), so the docs and the demos share one blue.
+ * It passes 4.5:1 on white, so light mode uses it for text and links as it
+ * is; dark mode lightens it.
+ */
+:root {
+    --nano-blue: #2b70e3;
+    --nano-blue-hover: #2360c4;
+    --nano-blue-active: #1d52aa;
+    --vp-c-brand-1: var(--nano-blue);
+    --vp-c-brand-2: var(--nano-blue-active);
+    --vp-c-brand-3: var(--nano-blue);
+    --vp-c-brand-soft: rgba(43, 112, 227, 0.14);
+    --vp-button-brand-bg: var(--nano-blue);
+    --vp-button-brand-hover-bg: var(--nano-blue-hover);
+    --vp-button-brand-active-bg: var(--nano-blue-active);
+    --vp-button-brand-border: transparent;
+    --vp-button-brand-hover-border: transparent;
+    --vp-button-brand-active-border: transparent;
+    --vp-nav-height: 76px;
+}
+
+.dark {
+    --vp-c-brand-1: #6b9cef;
+    --vp-c-brand-2: #8fb4f3;
+    --vp-c-brand-3: var(--nano-blue);
+    --vp-c-brand-soft: rgba(107, 156, 239, 0.16);
+    --vp-c-gutter: var(--vp-c-divider);
+}
+
+/* The logo carries the wordmark (no site title next to it), so it needs more
+ * height than the default 24px to stay legible. */
+.VPNavBarTitle .logo {
+    height: 30px;
+}
+
+/* The sidebar's sticky curtain hides the links scrolling up under the logo.
+ * VitePress pins it with a fixed top of -64px, which only fits its default
+ * 64px nav; with the taller nav a 12px strip of links showed above the logo. */
+.VPSidebar .curtain {
+    top: calc(var(--vp-nav-height) * -1);
+}
+
+/* The sticky curtain alone still lets links through in some browsers and
+ * during overscroll. The logo area spans the sidebar width and the nav sits
+ * above the sidebar, so giving it the sidebar background covers them for good.
+ * The extra .VPNav outweighs the scoped VitePress rule. */
+@media (min-width: 960px) {
+    .VPNav .VPNavBar.has-sidebar .title {
+        background-color: var(--vp-sidebar-bg-color);
+    }
+}
+
+/* VitePress fades the background behind the logo over 0.5 s, so it lagged behind
+ * when moving between pages with and without a sidebar or switching the theme. It
+ * changes at once here. */
+.VPNav .VPNavBar .title {
+    transition: none;
+}
+
+/*
+ * The "On this page" outline on the right takes 256px. VitePress shows it from
+ * 1280px, caps the text at 688px at every width and the whole layout at
+ * 1440px, so the outline always cost the text its room. Here the text comes
+ * first: it gets up to 960px, and the outline only appears where it fits
+ * beside that, from 1680px on, with the layout widened to 1680px to make the
+ * room. Until then the "On this page" dropdown in the top bar stands in for
+ * it. To move the breakpoint, change 1679px and 1680px (both the media
+ * queries and the layout width) together. The extra .VPContent outweighs the
+ * scoped VitePress rules.
+ */
+.VPContent .VPDoc.has-aside .content-container {
+    max-width: 960px;
+}
+
+@media (min-width: 1280px) and (max-width: 1679px) {
+    .VPContent .VPDoc .aside {
+        display: none;
+    }
+
+    .VPContent .VPDoc .content {
+        min-width: 0;
+    }
+
+    .VPLocalNav:not(.empty) {
+        display: block;
+    }
+}
+
+/* VitePress opens the dropdown a fixed sidebar width plus 32px from the left
+ * edge, because it never shows it once the layout is centred (1440px on).
+ * Here it does, and the sidebar then moves right by the centring margin and
+ * covered the dropdown. Adding the same margin opens it beside the sidebar. */
+@media (min-width: 1440px) and (max-width: 1679px) {
+    .VPLocalNav .VPLocalNavOutlineDropdown .items {
+        left: calc((100vw - var(--vp-layout-max-width)) / 2 + var(--vp-sidebar-width) + 32px);
+    }
+}
+
+@media (min-width: 1680px) {
+    :root {
+        --vp-layout-max-width: 1680px;
+    }
+}
+
+/* The sticky bars cover the top of the page, so scrollIntoView() from the
+ * demos (such as n-form-bag jumping to a field) put the target under them.
+ * scroll-padding-top keeps that much room, plus 16px. What covers the page
+ * depends on the width: below 960px the nav scrolls away and only the
+ * 48px "On this page" bar sticks; up to 1679px both stick; from 1680px the
+ * outline sits beside the text and only the nav sticks. VitePress scrolls to
+ * anchors with its own offset (window.scrollTo), which this does not touch. */
+:root {
+    scroll-padding-top: calc(48px + 16px);
+}
+
+@media (min-width: 960px) {
+    :root {
+        scroll-padding-top: calc(var(--vp-nav-height) + 48px + 16px);
+    }
+}
+
+@media (min-width: 1680px) {
+    :root {
+        scroll-padding-top: calc(var(--vp-nav-height) + 16px);
+    }
+}
+
+/*
+ * Home page: colour rising from the bottom edge, like light under a dark horizon,
+ * the same as on the coloa-js docs. Three large, soft circles anchored far below
+ * the bottom edge, sized in vw so the shape holds at every width. Their colours
+ * sit around the brand: purple on the right, the nano-ui blue in the middle and
+ * cyan, at half strength, on the left. The layer is fixed to the window, so it
+ * always reaches the bottom edge, and sits behind the content. It is mirrored
+ * and moved down a tenth of the window, so a smaller x below means further right
+ * on screen.
+ */
+.VPHome::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    transform: translateY(10%) scaleX(-1);
+    background:
+        radial-gradient(circle 90vw at -24% 184%, rgba(139, 92, 246, 0.95), transparent 100%),
+        radial-gradient(circle 70vw at 18% 160%, rgba(43, 112, 227, 0.98), transparent 100%),
+        radial-gradient(circle 48vw at 100% 150%, rgba(34, 184, 207, 0.49), transparent 100%);
+}
+
+/* The hero is centred: headline, one short line at 16 px and the buttons. The
+ * logo already sits in the nav, so the hero carries no image. VitePress caps the
+ * headline at 576 px and aligns it left for a hero with an image; without one it
+ * may use the full width. */
+.VPHome .VPHero .container {
+    text-align: center;
+}
+
+.VPHome .VPHero .main {
+    max-width: none;
+    margin: 0 auto;
+}
+
+.VPHome .VPHero .heading {
+    align-items: center;
+}
+
+.VPHome .VPHero .text {
+    max-width: none;
+}
+
+.VPHome .VPHero .tagline {
+    max-width: none;
+    margin-top: 16px;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.VPHome .VPHero .actions {
+    justify-content: center;
+}
+
+.VPHome .VPFeature .title {
+    font-size: 18px;
+}
+
+/* VitePress keeps the nav transparent at the top of the home page; here the whole
+ * bar stays solid, so the gradients never run behind it. */
+.VPNav .VPNavBar.home,
+.VPNav .VPNavBar.home .content-body {
+    background-color: var(--vp-nav-bg-color);
+}
+
+.VPNav .VPNavBar.home .divider-line {
+    background-color: var(--vp-c-gutter);
+}
+
+/* The nano theme class sits on <body> for teleported popovers, and nano sets
+ * the text colour on every [class*="n-theme-"]; the docs keep their own. */
+body[class*="n-theme-"] {
+    color: var(--vp-c-text-1);
+}
+
+/* VitePress shows tables as blocks so they can scroll, which leaves them only
+ * as wide as their content. Prop tables read better at full width; cells
+ * wrap instead of scrolling on narrow screens. */
+.vp-doc table {
+    display: table;
+    width: 100%;
+}
+
+/* Rounded corners like code blocks (8px). Collapsed borders ignore a radius,
+ * so the table keeps separate borders: it draws the outer frame and each cell
+ * draws only its right and bottom line, which avoids doubled lines. */
+.vp-doc table {
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.vp-doc tr {
+    border-top: none;
+}
+
+.vp-doc th,
+.vp-doc td {
+    border: none;
+    border-right: 1px solid var(--vp-c-divider);
+    border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc th:last-child,
+.vp-doc td:last-child {
+    border-right: none;
+}
+
+.vp-doc tbody tr:last-child td {
+    border-bottom: none;
+}
+
+@media (max-width: 639px) {
+    .vp-doc table {
+        display: block;
+        overflow-x: auto;
+        width: auto;
+        max-width: 100%;
+    }
+
+    .vp-doc th,
+    .vp-doc td {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+
+    .vp-doc td code {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+}
+
+.vp-doc tr:nth-child(2n) {
+    background-color: transparent;
+}
+
+/*
+ * Live demos. A ::: demo container renders into a DemoBlock (theme/DemoBlock.vue),
+ * which frames the demo and its collapsible source. The demo itself sits in
+ * .demo, which opts out of the VitePress content styles (.vp-raw) so the
+ * components look as they do in an app. Colours come from the nano theme,
+ * so they follow light and dark mode.
+ */
+.demo {
+    position: relative;
+    border-radius: 8px 8px 0 0;
+    background: rgb(var(--n-color-background));
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Components stack their parts with z-indexes up to 8010 (scrollbars 500,
+ * the loader overlay 8010), far above the VitePress header (30), so they
+ * slid over it while scrolling. Each demo is its own stacking context: those
+ * values only compete inside the demo, and the whole demo stays below the
+ * header. Modals, popovers and notifications are moved to <body> and keep
+ * their own z-index (10000 and up), so they still cover the header. */
+.demo {
+    isolation: isolate;
+}
+
+/* nano-ui sizes its text in rem (md is 1rem) and is meant for a 14px root,
+ * like the old docs and demos/overview.html. VitePress keeps the root at
+ * 16px, which made every component a size too big. These are the theme's
+ * text sizes computed against 14px instead. Only nano-ui reads them, and
+ * they apply page wide so dropdowns, modals and notifications, which move
+ * to <body>, match the demos. html:root outweighs the theme's :root. */
+html:root {
+    --n-size-default-xs-fnt: calc(0.9 * 14px);
+    --n-size-default-sm-fnt: calc(0.95 * 14px);
+    --n-size-default-md-fnt: 14px;
+    --n-size-default-lg-fnt: calc(1.1 * 14px);
+    --n-size-default-xl-fnt: calc(1.2 * 14px);
+}
+
+.demo-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px 20px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.demo-options .n-form-item {
+    margin-bottom: 0;
+}
+
+.demo-display {
+    padding: 24px;
+}
+
+.demo-display h3 {
+    margin: 0 0 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--vp-c-text-2);
+}
+
+.demo-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 20px;
+}
+
+.demo-row + h3,
+.demo-row + .demo-row {
+    margin-top: 28px;
+}
+
+.demo-row > .demo-grow {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.demo-box {
+    overflow: hidden;
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 6px;
+}
+
+.demo code {
+    font-family: var(--vp-font-family-mono);
+    font-size: 13px;
+    color: var(--vp-c-text-2);
+    word-break: break-word;
+}

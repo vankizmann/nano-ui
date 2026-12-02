@@ -27,6 +27,7 @@
     border-radius: size('base-rad');
     border: 1px solid transparent;
     padding: size('base-hgt', 'calc($ * 0.2)') size('base-pad');
+    font-family: inherit;
 }
 
 .n-textarea.n-disabled textarea {

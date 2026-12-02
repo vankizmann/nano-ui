@@ -21,3 +21,17 @@
 .n-tabs.n-float .n-tabs-item__header.n-active .n-tabs-item__label {
     color: color('base-text');
 }
+
+.n-tabs-item__count {
+    background: color('gray-15');
+}
+
+.n-tabs:not(.n-float) .n-tabs-item__header.n-active .n-tabs-item__count {
+    color: color('base-color');
+    background: color('base-color', 0.15);
+}
+
+.n-tabs.n-float .n-tabs-item__header.n-active .n-tabs-item__count {
+    color: color('base-text');
+    background: color('base-text', 0.2);
+}
