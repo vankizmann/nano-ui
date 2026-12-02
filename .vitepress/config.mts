@@ -55,6 +55,7 @@ const groups = [
         ['loader', 'Loader'],
         ['tags', 'Tags'],
         ['tabs', 'Tabs'],
+        ['steps', 'Steps'],
         ['rating', 'Rating'],
         ['map', 'Map'],
         ['scrollbar', 'Scrollbar'],

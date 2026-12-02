@@ -1,0 +1,29 @@
+@use "../../../root/helpers" as *;
+
+.n-steps-item__marker {
+    color: color('gray-60');
+    background: color('gray-15', 0.5);
+}
+
+.n-steps-item__header.n-active .n-steps-item__marker {
+    color: color('base-text');
+    background: color('base-color');
+}
+
+.n-steps-item__header.n-done .n-steps-item__marker {
+    color: color('base-color');
+    background: color('base-color', 0.15);
+}
+
+.n-steps-item__header.n-pending .n-steps-item__label,
+.n-steps-item__description {
+    color: color('gray-60');
+}
+
+.n-steps-item__line {
+    background: color('gray-15');
+}
+
+.n-steps-item__header.n-done .n-steps-item__line {
+    background: color('base-color');
+}

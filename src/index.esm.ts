@@ -21,6 +21,7 @@ import NLoader from "./loader/index.ts";
 import NDatetime from "./datetime/index.ts";
 import NTransfer from "./transfer/index.ts";
 import NTabs from "./tabs/index.ts";
+import NSteps from "./steps/index.ts";
 import NCollapse from "./collapse/index.ts";
 import NVisuals from "./visuals/index.ts";
 import NPreview from "./preview/index.ts";
@@ -54,6 +55,7 @@ const NanoImports = [
     NDatetime,
     NTransfer,
     NTabs,
+    NSteps,
     NCollapse,
     NVisuals,
     NPreview,

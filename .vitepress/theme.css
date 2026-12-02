@@ -359,3 +359,9 @@ html:root {
     color: var(--vp-c-text-2);
     word-break: break-word;
 }
+
+.n-modal__footer .n-button,
+.n-drawer__footer .n-button {
+    margin-top: -3px;
+    margin-bottom: -3px;
+}

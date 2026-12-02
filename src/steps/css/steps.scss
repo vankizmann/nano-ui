@@ -1,0 +1,38 @@
+@use "../../root/css/helpers" as *;
+
+.n-steps {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: stretch;
+}
+
+.n-steps__header {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: stretch;
+    font-size: size('base-fnt');
+}
+
+.n-steps__body {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    margin-top: size('base-pad-vertical', 'calc($ * 3)');
+}
+
+.n-steps__navigation {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: stretch;
+    gap: size('base-pad');
+    margin-top: size('base-pad-vertical', 'calc($ * 3)');
+}
+
+.n-steps__spacer {
+    flex: 1 1 auto;
+}
