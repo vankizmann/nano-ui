@@ -84,6 +84,11 @@ export class NDragsortData extends ProtoData
         return true;
     }
 
+    get removeNode() : boolean
+    {
+        return false;
+    }
+
 }
 
 export default NDragsortData;

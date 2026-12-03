@@ -1,9 +1,9 @@
 import { Arr, Mix, Obj } from "@kizmann/pico-js";
-import { ProtoExtend, OptionData, PositionData } from "../../../root/index.ts";
+import { ProtoExtend, OptionData, PositionData, TextData } from "../../../root/index.ts";
 import { NPopoverPanelData } from "../../../popover/js/popover-panel/NPopoverPanelData.ts";
 import { NSelectController } from "./NSelectController.ts";
 
-export class NSelectData extends ProtoExtend([NPopoverPanelData, OptionData, PositionData])
+export class NSelectData extends ProtoExtend([NPopoverPanelData, OptionData, PositionData, TextData])
 {
     /**
      * @type {NSelectController}

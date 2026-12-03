@@ -5,7 +5,7 @@
     "": {
       "name": "@kizmann/nano-ui",
       "dependencies": {
-        "@kizmann/pico-js": "^2.2.1",
+        "@kizmann/pico-js": "^2.2.2",
       },
       "devDependencies": {
         "@babel/core": "^7.4.5",
@@ -363,7 +363,7 @@
 
     "@jsonjoy.com/util": ["@jsonjoy.com/util@1.9.0", "", { "dependencies": { "@jsonjoy.com/buffers": "^1.0.0", "@jsonjoy.com/codegen": "^1.0.0" }, "peerDependencies": { "tslib": "2" } }, "sha512-pLuQo+VPRnN8hfPqUTLTHk126wuYdXVxE6aDmjSeV4NCAgyxWbiOIeNJVtID3h1Vzpoi9m4jXezf73I6LgabgQ=="],
 
-    "@kizmann/pico-js": ["@kizmann/pico-js@2.2.1", "", {}, "sha512-00mhfkEZVph6ZaKkdV+N5CVCD2tAb8VhJhBAYQqlCb520OVIv1FpYaNLn3IaE4w5gH2uPZ6KPvAnQAbHvAN6QQ=="],
+    "@kizmann/pico-js": ["@kizmann/pico-js@2.2.2", "", {}, "sha512-zt09uhY++ftIBqhilvnuKmvEtH4LkUifhCqexitQkYcV48qpNllSof98PZRnL7boy9i2raQLz8yq+vDo8pqwdQ=="],
 
     "@leichtgewicht/ip-codec": ["@leichtgewicht/ip-codec@2.0.5", "", {}, "sha512-Vo+PSpZG2/fmgmiNzYK9qWRh8h/CHrwD0mo1h1DzL4yzHNSfWYujGTYsWGreD000gcgmZ7K4Ys6Tx9TxtsKdDw=="],
 
